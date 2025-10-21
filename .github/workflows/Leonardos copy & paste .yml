@@ -1,0 +1,68 @@
+// ===== Imports (add if you don't already have them) =====
+import java.awt.event.ActionEvent;
+import java.awt.event.InputEvent;
+import java.awt.event.KeyEvent;
+import javax.swing.AbstractAction;
+import javax.swing.KeyStroke;
+import javax.swing.JTextArea;
+
+// ===== Your Notepad class fields (example names) =====
+private JTextArea textArea;          // <-- your main text area
+// Menu items (rename to your actual components)
+private javax.swing.JMenuItem itmCopy, itmPaste, itmCut;
+// Toolbar buttons (optional; rename to your components)
+private javax.swing.JButton btnCopy, btnPaste, btnCut;
+
+// ===== Call this once in your constructor (after initComponents()) =====
+// wireEditActions();
+
+private void wireEditActions() {
+    // ---------- COPY ----------
+    // Menu accelerator: Ctrl + C
+    itmCopy.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_C, InputEvent.CTRL_DOWN_MASK));
+    // Menu item performs COPY
+    itmCopy.addActionListener(this::doCopy);
+    // Toolbar button performs COPY
+    if (btnCopy != null) btnCopy.addActionListener(this::doCopy);
+    // Keyboard binding on the text area (works even without menu focus)
+    textArea.getInputMap().put(KeyStroke.getKeyStroke(KeyEvent.VK_C, InputEvent.CTRL_DOWN_MASK), "CopyKey");
+    textArea.getActionMap().put("CopyKey", new AbstractAction() {
+        @Override public void actionPerformed(ActionEvent e) { doCopy(e); }
+    });
+
+    // ---------- PASTE ----------
+    // Menu accelerator: Ctrl + V
+    itmPaste.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_V, InputEvent.CTRL_DOWN_MASK));
+    // Menu item performs PASTE
+    itmPaste.addActionListener(this::doPaste);
+    // Toolbar button performs PASTE
+    if (btnPaste != null) btnPaste.addActionListener(this::doPaste);
+    // Keyboard binding on the text area
+    textArea.getInputMap().put(KeyStroke.getKeyStroke(KeyEvent.VK_V, InputEvent.CTRL_DOWN_MASK), "PasteKey");
+    textArea.getActionMap().put("PasteKey", new AbstractAction() {
+        @Override public void actionPerformed(ActionEvent e) { doPaste(e); }
+    });
+
+    // ---------- CUT ----------
+    // Menu accelerator: Ctrl + X
+    itmCut.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_X, InputEvent.CTRL_DOWN_MASK));
+    // Menu item performs CUT
+    itmCut.addActionListener(this::doCut);
+    // Toolbar button performs CUT
+    if (btnCut != null) btnCut.addActionListener(this::doCut);
+    // Keyboard binding on the text area
+    textArea.getInputMap().put(KeyStroke.getKeyStroke(KeyEvent.VK_X, InputEvent.CTRL_DOWN_MASK), "CutKey");
+    textArea.getActionMap().put("CutKey", new AbstractAction() {
+        @Override public void actionPerformed(ActionEvent e) { doCut(e); }
+    });
+}
+
+// ===== Handlers =====
+// COPY: copies selected text in textArea to the system clipboard
+private void doCopy(ActionEvent e) { textArea.copy(); }
+
+// PASTE: inserts clipboard text at the current caret position in textArea
+private void doPaste(ActionEvent e) { textArea.paste(); }
+
+// CUT: copies selected text to clipboard and removes it from textArea
+private void doCut(ActionEvent e) { textArea.cut(); }
