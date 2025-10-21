@@ -1,0 +1,77 @@
+import java.awt.Color;
+import java.awt.print.PrinterException;
+import javax.swing.*;
+
+public class NewJFrame extends JFrame {
+
+    private JTextArea textArea;
+    private JMenuBar menuBar;
+    private JMenu menuFile, menuView;
+    private JMenuItem menuItemPrint, menuItemNightMode;
+
+    public NewJFrame() {
+        // Initialize components
+        initComponents();
+    }
+
+    private void initComponents() {
+        // Text area inside a scroll pane
+        textArea = new JTextArea(20, 50);
+        JScrollPane scrollPane = new JScrollPane(textArea);
+        add(scrollPane);
+
+        // Menu bar
+        menuBar = new JMenuBar();
+
+        // File menu
+        menuFile = new JMenu("File");
+        menuItemPrint = new JMenuItem("Print");
+        menuFile.add(menuItemPrint);
+        menuBar.add(menuFile);
+
+        // View menu
+        menuView = new JMenu("View");
+        menuItemNightMode = new JMenuItem("Toggle Night Mode");
+        menuView.add(menuItemNightMode);
+        menuBar.add(menuView);
+
+        setJMenuBar(menuBar);
+
+        // Action for Print
+        menuItemPrint.addActionListener(e -> {
+            try {
+                boolean done = textArea.print();
+                if (done) JOptionPane.showMessageDialog(this, "Printing complete.");
+                else JOptionPane.showMessageDialog(this, "Printing canceled.");
+            } catch (PrinterException ex) {
+                JOptionPane.showMessageDialog(this, "Print failed: " + ex.getMessage());
+            }
+        });
+
+        // Action for Night Mode
+        menuItemNightMode.addActionListener(e -> {
+            boolean nightMode = textArea.getBackground() == Color.BLACK;
+            if (!nightMode) {
+                textArea.setBackground(Color.BLACK);
+                textArea.setForeground(Color.WHITE);
+            } else {
+                textArea.setBackground(Color.WHITE);
+                textArea.setForeground(Color.BLACK);
+            }
+        });
+
+        // Frame settings
+        setTitle("Notepad Features Demo");
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        pack();
+        setLocationRelativeTo(null); // Center on screen
+    }
+
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -> {
+            new NewJFrame().setVisible(true);
+        });
+    }
+}
+
+
